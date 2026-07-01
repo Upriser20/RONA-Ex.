@@ -1,0 +1,23 @@
+{
+  "name": "rona-ex",
+  "version": "1.0.0",
+  "description": "RonaEx - Pharmacy Management Platform",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Upriser20/RONA-Ex..git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Upriser20/RONA-Ex./issues"
+  },
+  "homepage": "https://github.com/Upriser20/RONA-Ex.#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
