@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RonaEx · Pharmacy Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ===== LOADING ===== -->
+    <div id="loading-page">
+        <div class="loading-container">
+            <h1 class="ronaex-logo">Rona<span>Ex</span></h1>
+            <p class="loading-subtitle">Pharmacy Management Platform</p>
+            <div class="loading-bar"><div class="loading-progress" id="progress-bar"></div></div>
+            <div class="loading-dots">
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+            </div>
+            <div class="loading-text">Initializing Secure Platform</div>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="main-nav">
+        <div class="container nav-inner">
+            <a href="#" class="nav-logo">Rona<span>Ex</span></a>
+
+            <!-- Desktop Navigation -->
+            <ul class="nav-links" id="desktopNav">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#platforms">Features</a></li>
+                <li><a href="#steps">FAQ</a></li>
+                <li><a href="#cta">Contact Us</a></li>
+            </ul>
+
+            <!-- Desktop Actions -->
+            <div class="nav-actions" id="desktopActions">
+                <!-- Auth buttons (hidden when logged in) -->
+                <div id="authButtons">
+                    <a href="#" class="btn-outline" style="padding:0.4rem 1.2rem;" id="signInTrigger">Sign In</a>
+                    <a href="#" class="btn-primary" style="padding:0.4rem 1.4rem;" id="registerTrigger">Create Account</a>
+                </div>
+                <!-- Profile (shown when logged in) -->
+                <div id="profileSection" style="display:none;">
+                    <div class="profile-wrapper" id="profileWrapper">
+                        <button class="profile-btn" id="profileBtn">
+                            <span class="avatar" id="profileAvatar">C</span>
+                            <span class="name" id="profileName">Charles</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="dropdown-item"><i class="fas fa-user"></i> My Account</div>
+                            <div class="dropdown-item"><i class="fas fa-cog"></i> Settings</div>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item danger" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hamburger -->
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== MOBILE OVERLAY & MENU ===== -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <span class="brand">Rona<span>Ex</span></span>
+            <button class="menu-close" id="closeMobileMenu"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="menu-links">
+            <li><a href="#hero" class="active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#platforms"><i class="fas fa-th-large"></i> Features</a></li>
+            <li><a href="#steps"><i class="fas fa-question-circle"></i> FAQ</a></li>
+            <li><a href="#cta"><i class="fas fa-envelope"></i> Contact Us</a></li>
+        </ul>
+        <div class="menu-actions" id="mobileMenuActions">
+            <div id="mobileAuthButtons">
+                <a href="#" class="btn-outline" id="mobileSignIn"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                <a href="#" class="btn-primary" id="mobileRegister"><i class="fas fa-user-plus"></i> Create Account</a>
+            </div>
+            <div id="mobileProfileSection" style="display:none;">
+                <div style="display:flex;align-items:center;gap:0.8rem;padding:0.5rem 0.8rem;background:var(--primary-light);border-radius:10px;margin-bottom:0.5rem;">
+                    <span class="avatar" id="mobileProfileAvatar" style="width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;">C</span>
+                    <div>
+                        <div style="font-weight:600;font-size:0.95rem;color:var(--text-primary);" id="mobileProfileName">Charles</div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);">Signed in</div>
+                    </div>
+                </div>
+                <button class="btn-danger-outline" id="mobileLogoutBtn" style="width:100%;justify-content:center;padding:0.6rem;">
+                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    <!-- Sign In Modal -->
+    <div class="modal-overlay" id="signInModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeSignIn">&times;</button>
+            <h2>Welcome Back</h2>
+            <p>Sign in to your RonaEx account</p>
+            <form id="signInForm">
+                <label for="signInEmail">Email</label>
+                <input type="email" id="signInEmail" placeholder="you@example.com" required />
+                <label for="signInPassword">Password</label>
+                <input type="password" id="signInPassword" placeholder="••••••••" required />
+                <div class="error-msg" id="signInError">Invalid email or password.</div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <div class="switch-link">Don't have an account? <a id="switchToRegister">Create one</a></div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeRegister">&times;</button>
+            <h2>Create Account</h2>
+            <p>Join RonaEx and modernize your pharmacy</p>
+            <form id="registerForm">
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" placeholder="Charles Ayodeji" required />
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" placeholder="you@example.com" required />
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" placeholder="••••••••" required minlength="6" />
+                <label for="regConfirm">Confirm Password</label>
+                <input type="password" id="regConfirm" placeholder="••••••••" required />
+                <div class="error-msg" id="registerError">Passwords do not match or email already exists.</div>
+                <div class="success-msg" id="registerSuccess">Account created! Please sign in.</div>
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+            <div class="switch-link">Already have an account? <a id="switchToSignIn">Sign In</a></div>
+        </div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-tag"><i class="fas fa-download"></i> Now Available for Download</span>
+                <h1 class="hero-title">The Complete Digital Platform <br /><span>For Modern Pharmacies</span></h1>
+                <p class="hero-sub">RonaEX bridges the gap between your physical pharmacy and your digital customers. Manage complex inventory, automate stock alerts, and monitor sales performance from your central dashboard, all while delivering an effortless ordering experience that keeps your patients coming back.</p>
+                <div class="hero-buttons">
+                    <a href="#cta" class="btn-primary btn-lg">Start A free Trial</a>
+                </div>
+            </div>
+            <div>
+                <!-- Dashboard Mockup -->
+                <div class="dashboard-mockup">
+                    <div class="db-sidebar">
+                        <div class="logo">Rona<span>Ex</span></div>
+                        <nav>
+                            <a href="#" class="active"><i class="fas fa-th-large"></i> Overview</a>
+                            <a href="#"><i class="fas fa-clipboard-list"></i> Orders</a>
+                            <a href="#"><i class="fas fa-boxes"></i> Inventory</a>
+                            <a href="#"><i class="fas fa-chart-line"></i> Sales</a>
+                            <a href="#"><i class="fas fa-users-cog"></i> Management</a>
+                            <a href="#"><i class="fas fa-user-md"></i> Staff</a>
+                            <a href="#"><i class="fas fa-motorcycle"></i> Riders</a>
+                        </nav>
+                    </div>
+                    <div class="db-main">
+                        <div class="db-topbar">
+                            <div class="search"><i class="fas fa-search"></i> Search here</div>
+                            <div class="greeting">
+                                <div class="name">Good Morning, <span id="greetingUser">Charles</span></div>
+                                <div class="pharmacy">Brian & Bimac Pharmacy, Lekki</div>
+                            </div>
+                            <div class="avatar">C</div>
+                        </div>
+                        <div class="db-stats">
+                            <div class="db-stat-card">
+                                <div class="label">Today's Revenue</div>
+                                <div class="value">₦ 30,000.00</div>
+                                <div class="change"><i class="fas fa-arrow-up"></i> 25% up than yesterday's</div>
+                            </div>
+                            <div class="db-stat-card">
+                                <div class="label">Orders Today</div>
+                                <div class="value">7</div>
+                                <div class="change"><i class="fas fa-arrow-up"></i> 12 more than yesterday's</div>
+                            </div>
+                            <div class="db-stat-card">
+                                <div class="label">In Delivery</div>
+                                <div class="value">6</div>
+                                <div class="sub"><i class="fas fa-truck"></i> Items are in transit</div>
+                            </div>
+                            <div class="db-stat-card">
+                                <div class="label">Low Stock Items</div>
+                                <div class="value">3</div>
+                                <div class="sub"><i class="fas fa-exclamation-triangle" style="color:#EF4444;"></i> Update the stock inventory</div>
+                            </div>
+                        </div>
+                        <div class="db-middle">
+                            <div class="db-income">
+                                <div class="header"><span>Income Revenue</span><span>View All</span></div>
+                                <div class="amount">₦ 5,000.00</div>
+                                <div class="orders">50 Orders</div>
+                                <div class="chart-bars">
+                                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                                    <div class="bar"></div><div class="bar"></div>
+                                </div>
+                            </div>
+                            <div class="db-status">
+                                <div class="title">Order Status Breakdown</div>
+                                <div class="total">24 Orders</div>
+                                <div class="breakdown">
+                                    <span class="item"><span class="dot green"></span> Delivered(4)</span>
+                                    <span class="item"><span class="dot blue"></span> Processing(3)</span>
+                                    <span class="item"><span class="dot yellow"></span> Pending(10)</span>
+                                    <span class="item"><span class="dot red"></span> Cancelled(6)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="db-management">
+                            <span>Management</span>
+                            <span class="pill"><i class="fas fa-store"></i> Pharmacy</span>
+                            <span class="pill"><i class="fas fa-user-md"></i> Staff</span>
+                            <span class="pill"><i class="fas fa-motorcycle"></i> Riders</span>
+                        </div>
+                        <div class="db-transactions">
+                            <div class="tx-header">
+                                <h6>Recent Transactions</h6>
+                                <div class="filters">
+                                    <span>Filter by:</span>
+                                    <span class="status">Status</span>
+                                    <span style="color:var(--primary);font-weight:600;">View all</span>
+                                </div>
+                            </div>
+                            <div style="overflow-x:auto;">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Items</th>
+                                            <th>Amount</th>
+                                            <th>Time</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>RNX-0001-001</strong></td>
+                                            <td>Chidi Eze</td>
+                                            <td>Coartem 800mg X2</td>
+                                            <td>₦ 30,000.00</td>
+                                            <td>9:20AM</td>
+                                            <td><span class="status-badge delivered">Delivered</span></td>
+                                            <td class="action-dots">•••</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>RNX-0001-002</strong></td>
+                                            <td>Aminat Bello</td>
+                                            <td>Amoxicillin 500mg X3</td>
+                                            <td>₦ 12,500.00</td>
+                                            <td>10:15AM</td>
+                                            <td><span class="status-badge processing">Processing</span></td>
+                                            <td class="action-dots">•••</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>RNX-0001-003</strong></td>
+                                            <td>Oluwaseun Ade</td>
+                                            <td>Vitamin C X1</td>
+                                            <td>₦ 4,200.00</td>
+                                            <td>11:40AM</td>
+                                            <td><span class="status-badge pending">Pending</span></td>
+                                            <td class="action-dots">•••</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BRANDS ===== -->
+    <section class="brands-section">
+        <div class="container">
+            <h3>Our Trusted Pharmacy Brands</h3>
+            <div class="brand-grid">
+                <div class="brand-item">loremlogo</div>
+                <div class="brand-item">loremlogo</div>
+                <div class="brand-item">loremlogo</div>
+                <div class="brand-item">loremlogo</div>
+                <div class="brand-item">loremlogo</div>
+                <div class="brand-item">loremLogo</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CORE PLATFORMS ===== -->
+    <section class="platforms-section" id="platforms">
+        <div class="container">
+            <div class="platforms-header">
+                <h2 class="section-title">Core Platforms</h2>
+                <p class="section-subtitle">Everything Your Pharmacy Needs. <br />Nothing It Doesn't. <br />Four core platform your pharmacy needs, to work in harmony.</p>
+            </div>
+            <div class="platform-grid">
+                <div class="platform-card">
+                    <div class="card-title"><i class="fas fa-boxes"></i><h3>Automatic Inventory Monitor</h3></div>
+                    <p>Real-time stock tracking across all branches. Automated reorder alerts, supplier integration, and variance detection — so you never face an empty shelf or overstock again.</p>
+                    <table class="inventory-table">
+                        <thead><tr><th>Product</th><th>Quantity</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>Paracetamol 500mg</td><td>15/80</td><td><span class="status-badge green">In stock</span></td></tr>
+                            <tr><td>Paracetamol 500mg</td><td>35/80</td><td><span class="status-badge yellow">Low stock</span></td></tr>
+                            <tr><td>Paracetamol 500mg</td><td>70/80</td><td><span class="status-badge red">Reorder now</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="platform-card">
+                    <div class="card-title"><i class="fas fa-prescription-bottle"></i><h3>Customers Prescription Management</h3></div>
+                    <p>Enter into the world of digital RX processing with patient history, interaction checks, and instant dispensing records.</p>
+                    <div class="prescription-list">
+                        <div class="prescription-item">
+                            <div class="info"><span class="name">John Samuel</span><span class="detail">Lisinopril 10mg · 30 tablet</span></div>
+                            <span class="status dispensed">Dispensed</span>
+                        </div>
+                        <div class="prescription-item">
+                            <div class="info"><span class="name">Amarachi Onyeji</span><span class="detail">Lisinopril 10mg · 30 tablet</span></div>
+                            <span class="status review">Under Review</span>
+                        </div>
+                        <div class="prescription-item">
+                            <div class="info"><span class="name">Charles Ayodeji</span><span class="detail">Lisinopril 10mg · 30 tablet</span></div>
+                            <span class="status packing">Packing</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="platform-card">
+                    <div class="card-title"><i class="fas fa-truck"></i><h3>Last Mile Delivery Services</h3></div>
+                    <p>Experience real time order dispatch, rider tracking, and doorstep delivery management, straight from your pharmacy counter.</p>
+                    <div class="delivery-card">
+                        <div class="order-id">#ORD-4546-2025</div>
+                        <div class="address">12 Adesanya street, Ojota</div>
+                        <div class="eta"><i class="fas fa-clock"></i> ETA 12 mins</div>
+                    </div>
+                    <div style="margin-top:0.8rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                        <span style="background:var(--gray-100);padding:0.2rem 0.8rem;border-radius:12px;font-size:0.7rem;color:var(--text-secondary);">#ORD-4546-2025</span>
+                        <span style="background:var(--gray-100);padding:0.2rem 0.8rem;border-radius:12px;font-size:0.7rem;color:var(--text-secondary);">Packing</span>
+                        <span style="background:var(--gray-100);padding:0.2rem 0.8rem;border-radius:12px;font-size:0.7rem;color:var(--text-secondary);">12 Adesanya street</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STEPS ===== -->
+    <section class="steps-section" id="steps">
+        <div class="container">
+            <h2 class="section-title text-center">How to Set Up</h2>
+            <p class="section-subtitle text-center">Go From Sign-Up To Fully Operational In Three Steps <br /> Set up your digital pharmacy in three easy steps</p>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h4>Onboard Your Pharmacy</h4>
+                    <p>Import your existing product catalog via CSV or connect directly to your existing POS system. Your full inventory is live in under 15 minutes.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h4>Configure Alerts &amp; Workflows</h4>
+                    <p>Set reorder thresholds, expiry windows, consultation slots, and delivery zones. Pharmalink learns your preferences and automates the routine work.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h4>Grow With Real-Time Insights</h4>
+                    <p>Your command center surfaces revenue trends, demand forecasts, and patient retention metrics so every decision is data-backed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MOBILE APP ===== -->
+    <section class="mobile-section" id="mobile">
+        <div class="container">
+            <div class="mobile-grid">
+                <div>
+                    <h2 class="section-title">Mobile Application</h2>
+                    <p class="section-subtitle" style="margin:0.5rem 0 0;">Your customers shop, you fulfil — effortlessly</p>
+                    <p class="app-description">The RonaEX customer app gives patients a premium way to browse your pharmacy's live catalog, place orders, book consultations, and track deliveries, all from their phone. Your brand, your products, powered by RonaEX.</p>
+                    <div class="app-features-grid">
+                        <div class="app-feature-item"><i class="fas fa-check-circle"></i> Browse and search products</div>
+                        <div class="app-feature-item"><i class="fas fa-check-circle"></i> One tap reorder history</div>
+                        <div class="app-feature-item"><i class="fas fa-check-circle"></i> In app pharmacist chat</div>
+                        <div class="app-feature-item"><i class="fas fa-check-circle"></i> Active medications reminders</div>
+                        <div class="app-feature-item"><i class="fas fa-check-circle"></i> Real time delivery tracking system</div>
+                        <div class="app-feature-item"><i class="fas fa-check-circle"></i> Prescription upload</div>
+                    </div>
+                    <div class="app-badges">
+                        <a href="#" class="app-badge"><i class="fab fa-apple"></i> App Store</a>
+                        <a href="#" class="app-badge"><i class="fab fa-google-play"></i> Google Play</a>
+                    </div>
+                </div>
+                <div>
+                    <!-- Mobile App Mockup -->
+                    <div class="app-mockup-inner">
+                        <div class="mockup-content">
+                            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;">
+                                <div><div class="brand-text">Rona<span>EX</span></div><div class="tagline-text">Your Health, Delivered</div></div>
+                                <div class="deliver-text"><div>Deliver to</div><strong>Home - 221B Baker Street</strong></div>
+                            </div>
+                            <div class="search-bar">
+                                <i class="fas fa-search"></i><span>Search medicines...</span>
+                            </div>
+                            <div class="offer-card">
+                                <div><div class="offer-text">FLAT 20% OFF</div><div class="offer-sub">Your Health Is Our Priority</div></div>
+                                <button class="offer-btn">Order Now</button>
+                            </div>
+                            <div class="categories">
+                                <span class="cat active">Medicines</span>
+                                <span class="cat">Prescriptions</span>
+                                <span class="cat">Health Care</span>
+                                <span class="cat">Baby Care</span>
+                                <span class="cat view-all">View All</span>
+                            </div>
+                            <div class="pharmacies">
+                                <div><div class="pharm-text">Trusted Pharmacies Near You</div><div class="pharm-sub">12 within 2 km of your location</div></div>
+                                <button class="pharm-btn">View Pharmacies</button>
+                            </div>
+                            <div class="order-section">
+                                <div class="order-header">
+                                    <span class="order-id">Order #RX123456</span>
+                                    <span class="order-status">Out for Delivery</span>
+                                </div>
+                                <div class="order-time">Arriving Today, 10:30 AM - 11:00 AM</div>
+                            </div>
+                            <div class="order-steps">
+                                <div class="step"><span class="dot done"></span>Placed</div>
+                                <div class="step"><span class="dot done"></span>Confirmed</div>
+                                <div class="step"><span class="dot active"></span>Out for Delivery</div>
+                                <div class="step"><span class="dot"></span>Delivered</div>
+                            </div>
+                            <div class="bottom-nav">
+                                <div class="nav-item active"><i class="fas fa-home"></i>Home</div>
+                                <div class="nav-item"><i class="fas fa-clipboard-list"></i>Orders</div>
+                                <div class="nav-item"><i class="fas fa-prescription"></i>Prescriptions</div>
+                                <div class="nav-item"><i class="fas fa-tag"></i>Offers</div>
+                                <div class="nav-item"><i class="fas fa-user"></i>Account</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="cta-box">
+                <h2 class="cta-title">Ready To Modernize Your Pharmacy?</h2>
+                <p class="cta-sub">Join 2,400+ pharmacies already running smarter operations on RonaEX.<br />No credit card needed to start.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn-white btn-lg" id="ctaCreateAccount">Create Free Account</a>
+                    <a href="#" class="btn-outline-light btn-lg" id="ctaDemo">Schedule a Demo</a>
+                </div>
+                <p class="cta-meta">No setup fees · Cancel anytime · NDPR &amp; HIPAA compliant</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">Rona<span>Ex</span></div>
+                    <p class="footer-text">The all-in-one operating system for modern pharmacy businesses across Nigeria</p>
+                </div>
+                <div class="footer-links">
+                    <div>
+                        <h6>Product</h6>
+                        <ul>
+                            <li><a href="#">Inventory</a></li>
+                            <li><a href="#">Consultation</a></li>
+                            <li><a href="#">Expiry Tracking</a></li>
+                            <li><a href="#">Deliveries</a></li>
+                            <li><a href="#">Mobile App</a></li>
+                            <li><a href="#">Analytics</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h6>Company</h6>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h6>Legal</h6>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Data Processing</a></li>
+                            <li><a href="#">Cookie Settings</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="footer-bottom">
+                <p>&copy; 2025 RonaEX Technologies Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
